@@ -1,0 +1,39 @@
+# CI Burn report — grade F (0/100)
+
+- Triggers: push, pull_request, schedule
+- Job instances per run: 12
+- Assumed: 20 runs/day × 8 min/job
+- Estimated monthly cost: **$1497.60** (57,600 billed minutes)
+- After the fixes below (estimated): **$1038.92** — saving ~$458.68/month
+
+## Findings
+
+- **HIGH — Job "test" runs on macOS — 10.3× the Linux minute**
+  macOS is $0.062/min vs $0.006 for Linux — every macOS instance in this job's 12 instance(s) per run costs 10.3× its Linux twin.
+  Fix: Move everything that does not need Xcode/macOS to ubuntu-latest; keep one small macOS job for the parts that do.
+- **HIGH — Job "test" matrix explodes to 12 instances per run**
+  Matrix os×3 · node×4 multiplies every minute 12 times — and GitHub rounds each job up to a whole minute.
+  Fix: Trim to the versions/OS combos users actually run; run the full matrix nightly, a lean one per PR.
+- **MEDIUM — Job "test" has no timeout-minutes**
+  A hung job can bill for the default 360 minutes before GitHub kills it.
+  Fix: Set timeout-minutes to ~2× your normal job time (e.g. 15).
+- **MEDIUM — Job "test" installs dependencies with no cache**
+  setup-node without cache: re-downloads packages on every run.
+  Fix: Add cache: to the setup action (e.g. cache: npm) or actions/cache.
+- **LOW — Job "test" checks out full git history (fetch-depth: 0)**
+  Full history is slower and rarely needed outside release/changelog jobs.
+  Fix: Drop fetch-depth: 0 unless the job reads tags or history.
+- **LOW — Job "test" uploads artifacts with no retention-days**
+  Artifacts default to 90 days of storage billing.
+  Fix: Set retention-days: 7 (or the shortest useful window).
+- **HIGH — push + pull_request double-runs the same commit, nothing cancels the stale run**
+  Every PR branch push can trigger the workflow twice, and superseded runs keep billing to completion.
+  Fix: Add a concurrency group with cancel-in-progress: true.
+- **MEDIUM — No paths-ignore — README-only pushes run the full workflow**
+  Docs and markdown changes trigger the same bill as code changes.
+  Fix: Add paths-ignore for **.md and docs/** on push.
+- **HIGH — Schedule "0 * * * *" fires ~720 times a month**
+  Scheduled runs bill even when nothing changed.
+  Fix: Slow the cron down, or gate the job on a cheap change check first.
+
+Rates: GitHub Docs Actions runner pricing (Linux $0.006, Windows $0.010, macOS $0.062 per minute). Estimates only — your real bill depends on actual job durations.
