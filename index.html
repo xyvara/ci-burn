@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CI Burn — what your GitHub Actions workflow really costs</title>
+<meta name="description" content="Paste a GitHub Actions workflow YAML and see the monthly burn, the waste patterns, and paste-ready fixes. Free, no signup, 100% in your browser.">
+<style>
+:root{--bg:#120b07;--card:#1d130c;--line:#3a2517;--txt:#f5ece4;--mut:#c4a88f;--acc:#ff7a1a;--warn:#ffb020;--bad:#ff5c5c;--ok:#4ade80}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#7c2d1255,transparent),var(--bg);color:var(--txt)}
+.wrap{max-width:1080px;margin:auto;padding:28px 18px 60px}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--acc);font-size:13px}
+h1{font-size:clamp(32px,5vw,54px);margin:14px 0 6px;letter-spacing:-.02em}h1 span{color:var(--acc)}
+.sub{color:var(--mut);max-width:760px;line-height:1.55}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:22px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+textarea{width:100%;min-height:300px;background:#0d0805;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px;font:13px ui-monospace,monospace}
+button{background:var(--acc);color:#2a1200;border:0;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+label.sl{display:block;color:var(--mut);font-size:14px;margin:14px 0 4px}input[type=range]{width:100%;accent-color:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.stat b{font-size:26px;display:block}.stat span{color:var(--mut);font-size:13px}
+.finding{border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:12px 14px;margin:10px 0}
+.finding.high{border-left-color:var(--bad)}.finding.low{border-left-color:var(--mut)}
+.finding b{display:block;margin-bottom:4px}.finding p{margin:4px 0;color:var(--mut);line-height:1.5}.finding .fix{color:var(--txt)}
+.pill{border-radius:999px;padding:2px 10px;font-size:11px;font-weight:800;vertical-align:2px;margin-right:8px}
+.high .pill{background:#3b1414;color:var(--bad)}.medium .pill{background:#3a2c07;color:var(--warn)}.low .pill{background:#2a2a2a;color:#bbb}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut)}
+pre{background:#0d0805;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font:13px ui-monospace,monospace}
+small{color:var(--mut)}a{color:var(--acc)}
+</style></head><body><div class="wrap">
+<span class="badge">Xyvara Labs · Free forever · No signup · 100% private</span>
+<h1>CI <span>Burn</span></h1>
+<p class="sub">A macOS Actions minute costs <b>10.3×</b> a Linux one. A 3-OS × 4-version matrix bills 12 jobs per push. Paste your workflow YAML and see the monthly burn, every waste pattern, and the paste-ready fixes. <b>Your workflow never leaves this browser tab.</b></p>
+
+<div class="grid">
+<section class="card"><h3>1 · Paste your workflow (.github/workflows/*.yml)</h3>
+<textarea id="input" placeholder="name: CI&#10;on: [push, pull_request]&#10;jobs:&#10;  test:&#10;    runs-on: ubuntu-latest"></textarea>
+<div class="row"><button id="go">Audit my burn →</button>
+<button class="ghost" id="wasteful">Try a wasteful one</button>
+<button class="ghost" id="lean">Try a lean one</button>
+<label class="ghost" style="border:1px solid var(--line);border-radius:10px;padding:10px 16px;cursor:pointer">Upload .yml<input id="file" type="file" accept=".yml,.yaml" hidden></label></div></section>
+<section class="card"><h3>2 · Your usage</h3>
+<label class="sl">Workflow runs per day: <b id="runsVal">20</b></label>
+<input type="range" id="runs" min="1" max="200" value="20">
+<label class="sl">Average minutes per job: <b id="minsVal">8</b></label>
+<input type="range" id="mins" min="1" max="60" value="8">
+<p><small>Rates from GitHub Docs (checked 28 Dec 2026): Linux $0.006/min · Windows $0.010 · macOS $0.062 · ubuntu-slim $0.002. Included compute: Free $12/mo, Pro/Team $18, Enterprise $300. Public repos and self-hosted runners are free — this prices private-repo hosted minutes.</small></p></section>
+</div>
+
+<div class="stats" id="stats" hidden></div>
+<section class="card" id="result" hidden>
+<h3 style="margin-top:0">Findings</h3><div id="findings"></div>
+<h3>Jobs priced</h3><div style="overflow:auto"><table><thead><tr><th>Job</th><th>Runner</th><th>Instances/run</th><th>$/min</th><th>Timeout</th></tr></thead><tbody id="jobs"></tbody></table></div>
+<h3>Paste-ready fixes</h3><pre id="fix"></pre>
+<div class="row"><button class="ghost" id="copyFix">Copy fixes</button><button class="ghost" id="download">Download report (.md)</button></div>
+<p><small>Saving estimate applies only the quantifiable fixes (concurrency, paths-ignore, cache) at conservative factors — matrix/macOS trims save more and are yours to judge. Estimates, not a bill.</small></p>
+</section>
+<p><small>Built by Xyvara Labs · Open-source (MIT) · Not affiliated with GitHub.</small></p>
+</div>
+<script type="module">
+import { auditWorkflow, fixSnippet, reportMarkdown, SAMPLE_LEAN, SAMPLE_WASTEFUL } from "./src/core.js";
+const $=id=>document.getElementById(id); let current=null;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money=n=>"$"+n.toFixed(2);
+function render(){
+  if(!$("input").value.trim()) return;
+  const r=auditWorkflow($("input").value,{runsPerDay:+$("runs").value,avgJobMinutes:+$("mins").value});
+  current=r;
+  $("stats").hidden=false; $("result").hidden=false;
+  $("stats").innerHTML=[
+    [r.grade+" · "+r.score+"/100","workflow grade"],
+    [money(r.monthlyCost)+"/mo","estimated burn ("+Math.round(r.monthlyMinutes).toLocaleString()+" min)"],
+    [money(r.optimisedCost)+"/mo","after quantifiable fixes"],
+    [money(r.monthlySaving)+"/mo","estimated saving"]
+  ].map(([v,l])=>`<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+  $("findings").innerHTML=r.findings.length?r.findings.map(f=>
+    `<div class="finding ${f.severity}"><b><span class="pill">${f.severity.toUpperCase()}</span>${esc(f.title)}</b><p>${esc(f.detail)}</p><p class="fix">Fix: ${esc(f.fix)}</p></div>`).join("")
+    :`<p>No waste patterns found. This workflow is lean.</p>`;
+  $("jobs").innerHTML=r.jobs.map(j=>`<tr><td><b>${esc(j.id)}</b></td><td>${esc(j.runsOn)}</td><td>${j.instances}</td><td>$${j.rate.toFixed(3)}</td><td>${j.timeout?j.timeout+" min":"none"}</td></tr>`).join("");
+  $("fix").textContent=fixSnippet(r);
+}
+$("go").onclick=render;
+$("wasteful").onclick=()=>{$("input").value=SAMPLE_WASTEFUL;render();};
+$("lean").onclick=()=>{$("input").value=SAMPLE_LEAN;render();};
+for(const id of ["runs","mins"]) $(id).oninput=()=>{$("runsVal").textContent=$("runs").value;$("minsVal").textContent=$("mins").value;render();};
+$("file").onchange=async e=>{const f=e.target.files[0];if(f){$("input").value=await f.text();render();}};
+$("copyFix").onclick=async e=>{await navigator.clipboard.writeText($("fix").textContent);e.target.textContent="Copied ✓";};
+$("download").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([reportMarkdown(current)],{type:"text/markdown"}));a.download="ci-burn-report.md";a.click();};
+$("input").value=SAMPLE_WASTEFUL; render();
+</script></body></html>
