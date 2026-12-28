@@ -1,11 +1,23 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Guide — CI Burn by Xyvara Labs</title><meta name="description" content="CI Burn: free GitHub Actions cost auditor. Find wasted CI minutes and fix them.">
-<link rel="stylesheet" href="style.css"></head><body><header><div class="nav"><a class="logo" href="index.html">CI<span>Burn</span> 🔥</a><nav class="links">
-<a href="index.html">Home</a><a href="analyzer.html">Analyzer</a><a href="findings.html">Findings</a><a href="fixes.html">Fixes</a><a href="pricing.html">Pricing</a><a href="guide.html">Guide</a></nav></div></header><main><h1>Guide</h1><p class="lead">Teen step, bas.</p><div class="grid">
-<div class="card"><h3>1. Copy workflow</h3><p class="mut">Open .github/workflows/*.yml in your repo and copy it.</p></div>
-<div class="card"><h3>2. Paste + numbers</h3><p class="mut">Paste in Analyzer, set runs/day and average job minutes.</p></div>
-<div class="card"><h3>3. Apply fixes</h3><p class="mut">Copy the fix snippet, review, commit. Watch the bill drop.</p></div></div>
-<p><a class="btn primary" href="analyzer.html">Start →</a></p></main><footer><div class="foot"><div class="logo">CI<span>Burn</span></div>
+<title>Guide — CI Burn by Xyvara Labs</title><meta name="description" content="CI Burn: free GitHub Actions cost auditor. Find wasted CI minutes and fix them. Private, in your browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="nav"><a class="logo" href="index.html"><span class="flame">🔥</span>CI<span>Burn</span></a>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+<nav class="links" id="links"><a class="" href="index.html">Home</a><a class="" href="analyzer.html">Analyzer</a><a class="" href="findings.html">Findings</a><a class="" href="fixes.html">Fixes</a><a class="" href="pricing.html">Pricing</a><a class="on" href="guide.html">Guide</a></nav></div></header>
+<main>
+<p class="eyebrow">GUIDE</p><h1 class="page-h">How it works</h1>
+<section class="grid">
+<div class="card"><div class="ico">1️⃣</div><h3>Paste</h3><p class="mut">Open your repo's <code>.github/workflows/*.yml</code>, copy it, paste it into the Analyzer. Or load a sample.</p></div>
+<div class="card"><div class="ico">2️⃣</div><h3>Set volume</h3><p class="mut">Runs per day and average job minutes. The estimate updates live as you type.</p></div>
+<div class="card"><div class="ico">3️⃣</div><h3>Read the grade</h3><p class="mut">Monthly burn, grade A–F, and every waste pattern found — with the fix for each.</p></div>
+<div class="card"><div class="ico">4️⃣</div><h3>Copy the fix</h3><p class="mut">One click copies a paste-ready YAML snippet or a full Markdown report for your team.</p></div>
+</section>
+<div class="card"><h3>Privacy</h3><p class="mut">The audit is pure JavaScript on this page. No server, no token, no analytics on your YAML. Close the tab and it's gone.</p></div>
+<p class="cta"><a class="btn primary big-btn" href="analyzer.html">Start analyzing →</a><a class="btn big-btn" href="findings.html">Waste patterns</a></p></main>
+<footer><div class="foot"><a class="logo" href="index.html"><span class="flame">🔥</span>CI<span>Burn</span></a>
 <p class="mut">Free GitHub Actions cost auditor by Xyvara Labs. Private — your workflow never leaves your browser.</p>
-<div class="footbtns"><a href="index.html">🏠 Home</a><a href="analyzer.html">🔍 Analyzer</a><a href="findings.html">⚠️ Findings</a><a href="fixes.html">🛠️ Fixes</a><a href="pricing.html">💰 Pricing</a><a href="guide.html">📘 Guide</a><a href="https://github.com/xyvara/ci-burn">⭐ GitHub</a><a href="https://xyvara-labs.vercel.app">✨ Xyvara Labs</a></div>
-<p class="mut">© 2026 Xyvara Labs · MIT License</p></div></footer></body></html>
+<div class="footbtns"><a href="index.html">Home</a><a href="analyzer.html">Analyzer</a><a href="findings.html">Findings</a><a href="fixes.html">Fixes</a><a href="pricing.html">Pricing</a><a href="guide.html">Guide</a><a href="https://github.com/xyvara/ci-burn" target="_blank" rel="noopener">GitHub ↗</a><a href="https://xyvara-labs.vercel.app" target="_blank" rel="noopener">Xyvara Labs ↗</a></div>
+<p class="mut small">© 2026 Xyvara Labs · MIT License · Rates checked against GitHub Docs, 28 Dec 2026</p></div></footer>
+<script>var b=document.getElementById('burger'),l=document.getElementById('links');b.addEventListener('click',function(){var o=l.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰';});</script>
+</body></html>

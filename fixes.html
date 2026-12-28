@@ -1,22 +1,49 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fixes — CI Burn by Xyvara Labs</title><meta name="description" content="CI Burn: free GitHub Actions cost auditor. Find wasted CI minutes and fix them.">
-<link rel="stylesheet" href="style.css"></head><body><header><div class="nav"><a class="logo" href="index.html">CI<span>Burn</span> 🔥</a><nav class="links">
-<a href="index.html">Home</a><a href="analyzer.html">Analyzer</a><a href="findings.html">Findings</a><a href="fixes.html">Fixes</a><a href="pricing.html">Pricing</a><a href="guide.html">Guide</a></nav></div></header><main><h1>Fixes</h1><p class="lead">Paste-ready YAML. Review before committing.</p>
-<div class="card"><h3>Cancel stale runs</h3><pre>concurrency:
+<title>Fixes — CI Burn by Xyvara Labs</title><meta name="description" content="CI Burn: free GitHub Actions cost auditor. Find wasted CI minutes and fix them. Private, in your browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="nav"><a class="logo" href="index.html"><span class="flame">🔥</span>CI<span>Burn</span></a>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+<nav class="links" id="links"><a class="" href="index.html">Home</a><a class="" href="analyzer.html">Analyzer</a><a class="" href="findings.html">Findings</a><a class="on" href="fixes.html">Fixes</a><a class="" href="pricing.html">Pricing</a><a class="" href="guide.html">Guide</a></nav></div></header>
+<main>
+<p class="eyebrow">FIXES</p><h1 class="page-h">Copy-paste fixes</h1>
+<p class="lead">The exact YAML CI Burn suggests. Drop it in, watch the bill drop.</p>
+<div class="card"><h3>1 · Cancel stale runs + skip docs</h3><pre>concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true</pre></div>
-<div class="card"><h3>Skip docs-only pushes</h3><pre>on:
+  cancel-in-progress: true
+
+on:
   push:
-    paths-ignore: ['**.md', 'docs/**']</pre></div>
-<div class="card"><h3>Cache + timeout + retention</h3><pre>jobs:
+    paths-ignore: ['**.md', 'docs/**']
+  pull_request:
+    paths-ignore: ['**.md', 'docs/**']</pre>
+<button class="btn sm copy" type="button">Copy</button></div>
+<div class="card"><h3>2 · Cache dependencies + timeout</h3><pre>jobs:
   test:
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { cache: npm }
-      - uses: actions/upload-artifact@v4
-        with: { retention-days: 7 }</pre></div>
-<p><a class="btn primary" href="analyzer.html">Check my workflow →</a></p></main><footer><div class="foot"><div class="logo">CI<span>Burn</span></div>
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm test</pre>
+<button class="btn sm copy" type="button">Copy</button></div>
+<div class="card"><h3>3 · Trim the matrix</h3><pre>strategy:
+  fail-fast: true
+  matrix:
+    os: [ubuntu-latest]        # macOS only where you truly need it
+    node: [20, 22]             # test versions you actually support</pre>
+<button class="btn sm copy" type="button">Copy</button></div>
+<p class="cta"><a class="btn primary big-btn" href="analyzer.html">Audit my workflow →</a></p></main>
+<footer><div class="foot"><a class="logo" href="index.html"><span class="flame">🔥</span>CI<span>Burn</span></a>
 <p class="mut">Free GitHub Actions cost auditor by Xyvara Labs. Private — your workflow never leaves your browser.</p>
-<div class="footbtns"><a href="index.html">🏠 Home</a><a href="analyzer.html">🔍 Analyzer</a><a href="findings.html">⚠️ Findings</a><a href="fixes.html">🛠️ Fixes</a><a href="pricing.html">💰 Pricing</a><a href="guide.html">📘 Guide</a><a href="https://github.com/xyvara/ci-burn">⭐ GitHub</a><a href="https://xyvara-labs.vercel.app">✨ Xyvara Labs</a></div>
-<p class="mut">© 2026 Xyvara Labs · MIT License</p></div></footer></body></html>
+<div class="footbtns"><a href="index.html">Home</a><a href="analyzer.html">Analyzer</a><a href="findings.html">Findings</a><a href="fixes.html">Fixes</a><a href="pricing.html">Pricing</a><a href="guide.html">Guide</a><a href="https://github.com/xyvara/ci-burn" target="_blank" rel="noopener">GitHub ↗</a><a href="https://xyvara-labs.vercel.app" target="_blank" rel="noopener">Xyvara Labs ↗</a></div>
+<p class="mut small">© 2026 Xyvara Labs · MIT License · Rates checked against GitHub Docs, 28 Dec 2026</p></div></footer>
+<script>var b=document.getElementById('burger'),l=document.getElementById('links');b.addEventListener('click',function(){var o=l.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰';});</script>
+<script>document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+var t=b.parentElement.querySelector('pre').textContent;
+function done(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy'},1500)}
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,done)}else done();});});</script></body></html>

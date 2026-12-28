@@ -1,8 +1,28 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Findings — CI Burn by Xyvara Labs</title><meta name="description" content="CI Burn: free GitHub Actions cost auditor. Find wasted CI minutes and fix them.">
-<link rel="stylesheet" href="style.css"></head><body><header><div class="nav"><a class="logo" href="index.html">CI<span>Burn</span> 🔥</a><nav class="links">
-<a href="index.html">Home</a><a href="analyzer.html">Analyzer</a><a href="findings.html">Findings</a><a href="fixes.html">Fixes</a><a href="pricing.html">Pricing</a><a href="guide.html">Guide</a></nav></div></header><main><h1>Findings</h1><p class="lead">The 9 waste patterns CI Burn checks, with the real money math.</p><div class="grid">
-<div class="card"><h3>🍎 macOS 10.3×</h3><p class="mut">$0.062/min vs Linux $0.006. One macOS matrix leg can cost more than the rest combined.</p></div><div class="card"><h3>🪟 Windows 1.7×</h3><p class="mut">$0.010/min. Use it only when you truly test Windows.</p></div><div class="card"><h3>🧮 Matrix explosion</h3><p class="mut">3 OS × 4 versions = 12 billed jobs per run, each rounded up to a minute.</p></div><div class="card"><h3>🔁 Double-runs</h3><p class="mut">push + pull_request runs the same commit twice; stale runs keep billing.</p></div><div class="card"><h3>⏰ Hourly cron</h3><p class="mut">~720 scheduled runs a month, even when nothing changed.</p></div><div class="card"><h3>📦 No cache</h3><p class="mut">Dependencies re-download every run without cache:.</p></div><div class="card"><h3>♾️ No timeout</h3><p class="mut">A hung job bills up to 360 minutes by default.</p></div><div class="card"><h3>📚 Full history</h3><p class="mut">fetch-depth: 0 slows checkout for no reason in most jobs.</p></div><div class="card"><h3>🗄️ Artifact retention</h3><p class="mut">Default 90 days of storage billing. Set retention-days: 7.</p></div></div></main><footer><div class="foot"><div class="logo">CI<span>Burn</span></div>
+<title>Findings — CI Burn by Xyvara Labs</title><meta name="description" content="CI Burn: free GitHub Actions cost auditor. Find wasted CI minutes and fix them. Private, in your browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="nav"><a class="logo" href="index.html"><span class="flame">🔥</span>CI<span>Burn</span></a>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+<nav class="links" id="links"><a class="" href="index.html">Home</a><a class="" href="analyzer.html">Analyzer</a><a class="on" href="findings.html">Findings</a><a class="" href="fixes.html">Fixes</a><a class="" href="pricing.html">Pricing</a><a class="" href="guide.html">Guide</a></nav></div></header>
+<main>
+<p class="eyebrow">FINDINGS</p><h1 class="page-h">9 ways CI burns money</h1>
+<p class="lead">Every pattern CI Burn checks, with the real rate behind it.</p>
+<section class="grid">
+<div class="card"><div class="ico">🍎</div><h3>macOS in the matrix</h3><p class="mut">macOS is $0.062/min vs Linux $0.006 — 10.3×. One macOS leg can cost more than the rest of the matrix combined.</p></div>
+<div class="card"><div class="ico">🧮</div><h3>Matrix explosion</h3><p class="mut">3 OS × 4 versions = 12 instances per run. Every push pays for all twelve.</p></div>
+<div class="card"><div class="ico">👯</div><h3>push + pull_request</h3><p class="mut">Both triggers on the same branch = the same commit runs twice.</p></div>
+<div class="card"><div class="ico">📄</div><h3>No paths-ignore</h3><p class="mut">A README typo triggers the full test suite. Docs changes should skip CI.</p></div>
+<div class="card"><div class="ico">♻️</div><h3>No cache</h3><p class="mut">Re-downloading dependencies every run burns minutes you already paid for once.</p></div>
+<div class="card"><div class="ico">⏱️</div><h3>No timeout</h3><p class="mut">A hung job runs to the 6-hour default limit — and bills every minute.</p></div>
+<div class="card"><div class="ico">⏰</div><h3>Hourly cron</h3><p class="mut">A schedule that fires 720×/month quietly becomes your biggest line item.</p></div>
+<div class="card"><div class="ico">📦</div><h3>fetch-depth: 0</h3><p class="mut">Full git history on every run, when most jobs only need the last commit.</p></div>
+<div class="card"><div class="ico">🗄️</div><h3>Artifact hoarding</h3><p class="mut">Uploading big artifacts with long retention adds storage cost on top of minutes.</p></div>
+</section>
+<p class="cta"><a class="btn primary big-btn" href="analyzer.html">Check my workflow →</a><a class="btn big-btn" href="fixes.html">See the fixes</a></p></main>
+<footer><div class="foot"><a class="logo" href="index.html"><span class="flame">🔥</span>CI<span>Burn</span></a>
 <p class="mut">Free GitHub Actions cost auditor by Xyvara Labs. Private — your workflow never leaves your browser.</p>
-<div class="footbtns"><a href="index.html">🏠 Home</a><a href="analyzer.html">🔍 Analyzer</a><a href="findings.html">⚠️ Findings</a><a href="fixes.html">🛠️ Fixes</a><a href="pricing.html">💰 Pricing</a><a href="guide.html">📘 Guide</a><a href="https://github.com/xyvara/ci-burn">⭐ GitHub</a><a href="https://xyvara-labs.vercel.app">✨ Xyvara Labs</a></div>
-<p class="mut">© 2026 Xyvara Labs · MIT License</p></div></footer></body></html>
+<div class="footbtns"><a href="index.html">Home</a><a href="analyzer.html">Analyzer</a><a href="findings.html">Findings</a><a href="fixes.html">Fixes</a><a href="pricing.html">Pricing</a><a href="guide.html">Guide</a><a href="https://github.com/xyvara/ci-burn" target="_blank" rel="noopener">GitHub ↗</a><a href="https://xyvara-labs.vercel.app" target="_blank" rel="noopener">Xyvara Labs ↗</a></div>
+<p class="mut small">© 2026 Xyvara Labs · MIT License · Rates checked against GitHub Docs, 28 Dec 2026</p></div></footer>
+<script>var b=document.getElementById('burger'),l=document.getElementById('links');b.addEventListener('click',function(){var o=l.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰';});</script>
+</body></html>
