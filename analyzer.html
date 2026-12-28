@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analyzer — CI Burn by Xyvara Labs</title><meta name="description" content="CI Burn: free GitHub Actions cost auditor. Find wasted CI minutes and fix them.">
+<link rel="stylesheet" href="style.css"></head><body><header><div class="nav"><a class="logo" href="index.html">CI<span>Burn</span> 🔥</a><nav class="links">
+<a href="index.html">Home</a><a href="analyzer.html">Analyzer</a><a href="findings.html">Findings</a><a href="fixes.html">Fixes</a><a href="pricing.html">Pricing</a><a href="guide.html">Guide</a></nav></div></header><main><h1>Analyzer</h1><p class="lead">Paste your workflow YAML. Nothing is uploaded.</p>
+<div class="grid" style="grid-template-columns:1fr 1fr"><div class="card">
+<label>Workflow YAML</label><textarea id="yaml" rows="18">name: CI
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '0 * * * *'
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [16, 18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage/
+</textarea>
+<label>Runs per day</label><input id="runs" type="number" value="20">
+<label>Average job minutes</label><input id="mins" type="number" value="8">
+<p><button class="btn primary" id="go">Burn check 🔥</button></p></div>
+<div class="card" id="out"><p class="mut">Result yahan aayega.</p></div></div>
+<script type="module">import {auditWorkflow,fixSnippet} from './src/core.js';
+const run=()=>{const r=auditWorkflow(document.getElementById('yaml').value,{runsPerDay:+runs.value,avgJobMinutes:+mins.value});
+out.innerHTML=`<p class="mut">Monthly burn</p><div class="big">$${r.monthlyCost.toFixed(2)}</div>
+<p>Grade <b>${r.grade}</b> · Score ${r.score}/100 · ${r.instancesPerRun} instances/run</p>
+<div class="bar"><i style="width:${Math.min(100,r.monthlyCost/15)}%"></i></div>
+<p class="mut">Optimised estimate $${r.optimisedCost.toFixed(2)}/mo · saving $${r.monthlySaving.toFixed(2)}</p>
+<h3>Findings (${r.findings.length})</h3>`+r.findings.map(f=>`<p>⚠️ <b>${f.title}</b><br><span class="mut">${f.detail}<br>Fix: ${f.fix}</span></p>`).join('')
++`<h3>Fix snippet</h3><pre>${fixSnippet(r)}</pre>`;};
+go.onclick=run;run();</script></main><footer><div class="foot"><div class="logo">CI<span>Burn</span></div>
+<p class="mut">Free GitHub Actions cost auditor by Xyvara Labs. Private — your workflow never leaves your browser.</p>
+<div class="footbtns"><a href="index.html">🏠 Home</a><a href="analyzer.html">🔍 Analyzer</a><a href="findings.html">⚠️ Findings</a><a href="fixes.html">🛠️ Fixes</a><a href="pricing.html">💰 Pricing</a><a href="guide.html">📘 Guide</a><a href="https://github.com/xyvara/ci-burn">⭐ GitHub</a><a href="https://xyvara-labs.vercel.app">✨ Xyvara Labs</a></div>
+<p class="mut">© 2026 Xyvara Labs · MIT License</p></div></footer></body></html>

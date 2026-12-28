@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fixes — CI Burn by Xyvara Labs</title><meta name="description" content="CI Burn: free GitHub Actions cost auditor. Find wasted CI minutes and fix them.">
+<link rel="stylesheet" href="style.css"></head><body><header><div class="nav"><a class="logo" href="index.html">CI<span>Burn</span> 🔥</a><nav class="links">
+<a href="index.html">Home</a><a href="analyzer.html">Analyzer</a><a href="findings.html">Findings</a><a href="fixes.html">Fixes</a><a href="pricing.html">Pricing</a><a href="guide.html">Guide</a></nav></div></header><main><h1>Fixes</h1><p class="lead">Paste-ready YAML. Review before committing.</p>
+<div class="card"><h3>Cancel stale runs</h3><pre>concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true</pre></div>
+<div class="card"><h3>Skip docs-only pushes</h3><pre>on:
+  push:
+    paths-ignore: ['**.md', 'docs/**']</pre></div>
+<div class="card"><h3>Cache + timeout + retention</h3><pre>jobs:
+  test:
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-node@v4
+        with: { cache: npm }
+      - uses: actions/upload-artifact@v4
+        with: { retention-days: 7 }</pre></div>
+<p><a class="btn primary" href="analyzer.html">Check my workflow →</a></p></main><footer><div class="foot"><div class="logo">CI<span>Burn</span></div>
+<p class="mut">Free GitHub Actions cost auditor by Xyvara Labs. Private — your workflow never leaves your browser.</p>
+<div class="footbtns"><a href="index.html">🏠 Home</a><a href="analyzer.html">🔍 Analyzer</a><a href="findings.html">⚠️ Findings</a><a href="fixes.html">🛠️ Fixes</a><a href="pricing.html">💰 Pricing</a><a href="guide.html">📘 Guide</a><a href="https://github.com/xyvara/ci-burn">⭐ GitHub</a><a href="https://xyvara-labs.vercel.app">✨ Xyvara Labs</a></div>
+<p class="mut">© 2026 Xyvara Labs · MIT License</p></div></footer></body></html>
